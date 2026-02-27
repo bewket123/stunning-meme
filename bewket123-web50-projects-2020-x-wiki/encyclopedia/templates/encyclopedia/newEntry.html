@@ -1,0 +1,39 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    {% if edit %}
+        Editing {{ entryTitle }}
+    {% else %}
+        New entry
+    {% endif %}
+{% endblock %}
+
+{% block body %}
+    {% if edit %}
+        <h1>Edit {{ entryTitle }}</h1>
+    {% else %}
+        <h1> Create New entry </h1>
+    {% endif %}
+
+
+    {% if existing %}
+    <div class="alert alert-warning" role="alert">
+        This entry already exist. If you want to view or edit it, <a href="/wiki/{{ entry }}" class="alert-link">Please click here</a>.
+    </div>
+    <div class="alert alert-info" role="alert">
+        Or you can change the entry name down here.
+    </div>
+    {% endif %}
+    <br>
+    <div class="form-group">
+        <form action="{% url 'newEntry' %}" method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <input style="background-color:#7e57c2;" type = "Submit" value="Save">
+            <p><i>Need help to format your content? Check this
+            <a href="https://docs.github.com/en/github/writing-on-github/basic-writing-and-formatting-syntax">Markdown Guide</a></i></p>
+
+
+        </form>
+    </div>
+{% endblock %}
